@@ -5,7 +5,7 @@ import json
 import glob
 
 # Set to your deployed URL if you want to test production
-API_URL = os.getenv("API_URL", "http://localhost:8000/chat")
+API_URL = os.getenv("API_URL", "https://shl-recommender-2aqh.onrender.com/chat")
 
 def parse_conversation(filepath):
     with open(filepath, 'r', encoding='utf-8') as f:
