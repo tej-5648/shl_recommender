@@ -72,22 +72,28 @@ def chat_endpoint(request: ChatRequest):
         for m in request.messages
     ]
     
-    try:
-        response = client.models.generate_content(
-            model='gemini-1.5-flash',
-            contents=contents,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                response_mime_type="application/json",
-                response_schema=ChatResponse,
-                temperature=0.0
+    models_to_try = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-latest', 'gemini-1.5-flash']
+    last_error = None
+    
+    for model_name in models_to_try:
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    response_mime_type="application/json",
+                    response_schema=ChatResponse,
+                    temperature=0.0
+                )
             )
-        )
-        
-        # Parse the JSON response returned by the model
-        resp_json = json.loads(response.text)
-        return ChatResponse(**resp_json)
-    except Exception as e:
-        # For simplicity and debugging, print and raise 500
-        print(f"Error during generation: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+            # Parse the JSON response returned by the model
+            resp_json = json.loads(response.text)
+            return ChatResponse(**resp_json)
+        except Exception as e:
+            last_error = e
+            continue
+            
+    # If all models failed
+    print(f"Error during generation: {last_error}")
+    raise HTTPException(status_code=500, detail=str(last_error))
