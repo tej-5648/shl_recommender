@@ -4,7 +4,7 @@ A highly efficient, stateless conversational API built with **FastAPI** and **Go
 
 This project was built to accurately guide hiring managers through clarifying questions, refine recommendations dynamically, and present strictly grounded SHL assessment URLs without hallucinations.
 
-## 🚀 Key Features
+##  Key Features
 
 - **100% Grounded Recommendations:** The entire SHL catalog is minified and injected directly into the LLM context, entirely eliminating URL hallucinations and guaranteeing perfect retrieval grounding.
 - **Stateless Architecture:** The API operates completely statelessly. The entire conversation history is passed on every turn, removing the need for complex database state or caching layers.
@@ -12,7 +12,7 @@ This project was built to accurately guide hiring managers through clarifying qu
 - **Smart Model Fallback:** Built-in fallback loop that iteratively attempts the newest Gemini flash models to ensure API stability across different SDK and key configurations.
 - **Automated Evaluation Rigor:** Includes a custom `evaluate.py` testing script that calculates **Recall@10** against real-world test conversations.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Python 3.9+**
 - **FastAPI** & **Uvicorn** (Web Framework & Server)
@@ -20,7 +20,7 @@ This project was built to accurately guide hiring managers through clarifying qu
 - **Google GenAI SDK** (LLM Provider)
 - **Docker** (Containerization for Deployment)
 
-## 📦 Getting Started
+##  Getting Started
 
 ### Prerequisites
 - Python 3.9 or higher
@@ -55,7 +55,7 @@ This project was built to accurately guide hiring managers through clarifying qu
 
 The API will now be running locally at `http://localhost:8000`.
 
-## 🌐 API Documentation
+##  API Documentation
 
 ### 1. Health Check
 `GET /health`
@@ -91,7 +91,7 @@ Accepts a stateless conversation array and returns the next agent reply along wi
 }
 ```
 
-## 📊 Automated Evaluation
+##  Automated Evaluation
 To mathematically prove the effectiveness of the retrieval setup, you can run the included automated evaluation script. This script tests the API against a set of complex Markdown conversation traces and calculates the **Recall@10** metric.
 
 ```bash
@@ -99,5 +99,5 @@ python evaluate.py
 ```
 *Note: Ensure your `API_URL` environment variable is set if you wish to test a remote deployment instead of localhost.*
 
-## ☁️ Deployment
+##  Deployment
 This project includes a production-ready `Dockerfile`. It is currently configured for 1-click deployment on platforms like Render or Fly.io. Simply link this GitHub repository to Render, and it will automatically build and deploy the Docker image.
