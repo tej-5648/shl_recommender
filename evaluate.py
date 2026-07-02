@@ -4,7 +4,6 @@ import requests
 import json
 import glob
 
-# Set to your deployed URL if you want to test production
 API_URL = os.getenv("API_URL", "https://shl-recommender-2aqh.onrender.com/chat")
 
 def parse_conversation(filepath):
@@ -89,9 +88,8 @@ def evaluate():
                 current_messages.append(messages[i+1])
 
     mean_recall = total_recall / total_queries if total_queries else 0
-    print(f"\n=================================")
+    
     print(f"Final Mean Recall@10: {mean_recall:.2f}")
-    print(f"=================================")
 
 if __name__ == '__main__':
     evaluate()

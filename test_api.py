@@ -20,6 +20,6 @@ def test_chat():
         print("Error during chat test:", e)
 
 if __name__ == "__main__":
-    print("Testing locally... Make sure uvicorn main:app --reload is running and GEMINI_API_KEY is exported.")
+    print("Testing")
     test_health()
     test_chat()

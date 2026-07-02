@@ -32,10 +32,6 @@ Here is the entire SHL catalog restricted to Individual Test Solutions in JSON f
 """
 
 app = FastAPI()
-
-# Make sure GEMINI_API_KEY is in the environment
-# If not, the application will fail on initialization or request depending on genai client instantiation.
-# For evaluation, ensure the key is exported in the environment.
 client = genai.Client()
 
 class Message(BaseModel):
